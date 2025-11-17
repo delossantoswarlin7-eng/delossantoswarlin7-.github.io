@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Aprendizaje Online</title>
+    <style>
+        /* Estilos Globales y Base */
+        :root {
+            --primary-color: #3f51b5; /* Indigo */
+            --secondary-color: #ff9800; /* Orange */
+            --youtube-color: #ff0000; /* YouTube Red */
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 1. Encabezado */
+        .header {
+            background-color: var(--primary-color);
+            color: var(--card-bg);
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+        }
+
+        /* 2. Sección de Cursos/Materiales */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-card h3 {
+            color: var(--primary-color);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .course-card p {
+            font-size: 0.95em;
+            color: #666;
+        }
+        
+        /* Ocultar la página de detalles por defecto */
+        .course-detail {
+            display: none;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.5s;
+        }
+
+        /* Estilos de la página de detalle */
+        .detail-header {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .detail-header h2 {
+            color: var(--primary-color);
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .detail-content h3 {
+            color: var(--text-color);
+            margin-top: 20px;
+            font-size: 1.4em;
+        }
+
+        .detail-content p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        /* Contenedor de Botones para agrupar PDF y YouTube */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap; /* Para responsividad */
+            margin-top: 20px;
+        }
+
+        /* Botón de Descarga (PDF) */
+        .download-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background-color: #e68a00;
+            transform: translateY(-2px);
+        }
+
+        /* Botón de Video */
+        .youtube-btn {
+            display: inline-block;
+            background-color: var(--youtube-color);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .youtube-btn:hover {
+            background-color: #cc0000;
+            transform: translateY(-2px);
+        }
+
+        /* Botón de Volver */
+        .back-btn {
+            background-color: #666;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #444;
+        }
+
+        /* Animación y Responsive */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            .container {
+                padding: 10px;
+            }
+            .course-detail {
+                padding: 20px;
+            }
+            .detail-header h2 {
+                font-size: 1.5em;
+            }
+        }
+        
+        /* 5. Documentación CSS (Mantenido) */
+        .documentation {
+            background-color: var(--card-bg);
+            padding: 30px;
+            margin-top: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .documentation h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .documentation ol {
+            margin-left: 20px;
+        }
+
+        .documentation li {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .documentation code {
+            background-color: var(--bg-color);
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <header class="header">
+            <h1>📚 Plataforma de Aprendizaje Online</h1>
+        </header>
+
+        <section id="main-view">
+            <h2>Cursos y Materiales Disponibles</h2>
+            <div class="courses-grid" id="courses-list">
+                </div>
+        </section>
+
+        <section id="detail-view" class="course-detail">
+            <button class="back-btn" onclick="showMainView()">← Volver a Cursos</button>
+            <div class="detail-header">
+                <h2 id="course-detail-title"></h2>
+            </div>
+            <div class="detail-content">
+                <h3>Sinopsis</h3>
+                <p id="course-detail-synopsis"></p>
+                
+                <h3>Material Complementario</h3>
+                <p>Descarga la guía completa o ve el tutorial en video:</p>
+
+                <div class="btn-group">
+                    <a id="download-link" href="#" class="download-btn" download target="_blank">
+                        ⬇️ Descargar Guía PDF
+                    </a>
+                    
+                    <a id="youtube-link" href="#" class="youtube-btn" target="_blank">
+                        ▶️ Ver Video Tutorial
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="documentation">
+            <h2>📜 Documentación Rápida y Nota de Implementación</h2>
+            <p>Sigue estos sencillos pasos para usar la plataforma:</p>
+            <ol>
+                <li><strong>Guardar y Abrir:</strong> Guarda el código anterior en <code>plataforma.html</code> y ábrelo en tu navegador.</li>
+                <li><strong>Navegar:</strong> Haz clic en la **tarjeta de cualquier curso** para ver su sinopsis, el botón de descarga y el nuevo botón de video.</li>
+                <li><strong>Descarga/Video:</strong> Haz clic en cualquiera de los botones para iniciar la descarga del PDF (usando los enlaces de ejemplo) o ir al tutorial de YouTube.</li>
+                <li><strong>Nota Importante:</strong> Aunque los videos son reales, las URLs de los PDFs son de documentación pública de ejemplo. Para usar tu propio contenido, debes reemplazar las URL en el JavaScript.</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <script>
+        // Datos de los cursos/libros (12 Cursos) con enlaces de YouTube reales y relevantes.
+        const coursesData = [
+            { 
+                id: 1, 
+                title: "Fundamentos de HTML5 y CSS3", 
+                desc: "Aprende a estructurar y dar estilo a páginas web desde cero.", 
+                synopsis: "Guía esencial para dominar etiquetas semánticas, modelos de caja y diseño responsivo utilizando Flexbox y CSS Grid. Incluye un capítulo completo sobre selectores avanzados.", 
+                pdfUrl: "https://www.w3.org/Style/CSS/Test/CSS3/Selectors/current/pdf/css3-selectors.pdf", // PDF de ejemplo
+                youtubeUrl: "https://www.youtube.com/watch?v=E0ffIrkHLh0" // Curso Completo de HTML5 y CSS3 para Principiantes
+            },
+            { 
+                id: 2, 
+                title: "Introducción a JavaScript Moderno", 
+                desc: "Domina la lógica de programación y la manipulación del DOM.", 
+                synopsis: "Explora variables LET/CONST, funciones de flecha, desestructuración (destructuring) y el manejo de la asincronía con async/await. Incluye retos de programación.", 
+                pdfUrl: "https://javascript.info/files/tutorial/javascript-tutorial.pdf",
+                youtubeUrl: "https://www.youtube.com/watch?v=1glVfFxj8a4" // Curso COMPLETO de JavaScript DESDE CERO
+            },
+            { 
+                id: 3, 
+                title: "Curso Completo de ReactJS", 
+                desc: "Construye interfaces de usuario interactivas con el framework más popular.", 
+                synopsis: "Aprende a construir componentes funcionales, gestionar el estado con Hooks (useState, useEffect) y utilizar el enrutamiento para crear aplicaciones de una sola página (SPA).", 
+                pdfUrl: "https://raw.githubusercontent.com/mercari/react-guides/master/react-guide-en.pdf",
+                youtubeUrl: "https://www.youtube.com/watch?v=rLoWMU4L_qE" // Curso de Reactjs desde Cero para principiantes
+            }, 
+            { 
+                id: 4, 
+                title: "Diseño UX/UI para Principiantes", 
+                desc: "Descubre los principios clave para crear experiencias de usuario excepcionales.", 
+                synopsis: "Cubre los procesos de Wireframing, prototipado de baja y alta fidelidad, y la realización de pruebas de usabilidad para diseños centrados en el usuario. Incluye plantillas descargables.", 
+                pdfUrl: "https://www.adobe.com/content/dam/cc/en/pdfs/xd/ux-guide-ebook.pdf",
+                youtubeUrl: "https://www.youtube.com/@uxuiconexioncreativa" // Canal con cursos y tutoriales de UX/UI
+            },
+            { 
+                id: 5, 
+                title: "Git y GitHub Esencial", 
+                desc: "Control de versiones para trabajo en equipo y gestión de proyectos.", 
+                synopsis: "Aprende los comandos indispensables: `commit`, `branch`, `merge`, `pull` y `push`. Una guía completa sobre cómo colaborar de manera efectiva y resolver conflictos.", 
+                pdfUrl: "https://training.github.com/downloads/github-git-cheat-sheet.pdf",
+                youtubeUrl: "https://www.youtube.com/watch?v=mBYSUUnMt9M" // Aprende Git y GitHub - Curso desde Cero
+            },
+            { 
+                id: 6, 
+                title: "Análisis de Datos con Python", 
+                desc: "Usa Pandas y NumPy para la limpieza, manipulación y visualización de datos.", 
+                synopsis: "Curso enfocado en la práctica con Jupyter Notebooks. Domina la importación de datos, la limpieza de valores nulos y la creación de visualizaciones informativas con Matplotlib y Seaborn.", 
+                pdfUrl: "https://assets.datacamp.com/production/repositories/2089/datasets/5f973e2c65a77b8782a53eb813e85552ac9d5811/Python%20Data%20Science%20Cheat%20Sheet.pdf",
+                youtubeUrl: "https://www.youtube.com/watch?v=m6ju1mG5IEE" // Curso Analisis de Datos con Python
+            },
+            { 
+                id: 7, 
+                title: "Networking Básico", 
+                desc: "Comprende cómo funcionan las redes de computadoras e internet.", 
+                synopsis: "Estudio de los modelos OSI y TCP/IP, el funcionamiento del direccionamiento IP (IPv4 e IPv6) y los protocolos clave como HTTP, TCP y UDP. Fundamentos de la infraestructura de red.", 
+                pdfUrl: "https://www.cisco.com/c/dam/en_us/training-events/le21/le3/downloads/6877_ccna_bckgnd_prt1.pdf",
+                youtubeUrl: "https://www.youtube.com/watch?v=3_p0i13j08U" // Curso de redes [Gratis y Certificado] Edutin Academy
+            },
+            { 
+                id: 8, 
+                title: "Seguridad Informática: Nivel 1", 
+                desc: "Protege tus sistemas y datos contra amenazas comunes.", 
+                synopsis: "Guía práctica sobre la protección de cuentas con autenticación multifactor (MFA), prevención de ataques de phishing e implementación de políticas básicas de firewall y antivirus.", 
+                pdfUrl: "https://www.ncsc.gov.uk/files/Small-Business-Guide-2023.pdf",
+                youtubeUrl: "https://www.youtube.com/watch?v=sHfW2zaAtFs" // Curso de Analista SOC Nivel 1
+            },
+            { 
+                id: 9, 
+                title: "Marketing Digital para Emprendedores", 
+                desc: "Estrategias para posicionar tu marca online y atraer clientes.", 
+                synopsis: "Descubre cómo optimizar tu sitio web para SEO, crear campañas efectivas en redes sociales y utilizar el Email Marketing para fidelizar clientes. Incluye plantillas de embudos de venta.", 
+                pdfUrl: "https://www.iabspain.es/wp-content/uploads/2023/04/Estudio-Anual-Redes-Sociales-2023.pdf",
+                youtubeUrl: "https://www.youtube.com/watch?v=ibGomLvDYCc" // Curso GRATIS de Marketing Digital para Emprendedores
+            },
+            { 
+                id: 10, 
+                title: "Introducción a la Inteligencia Artificial", 
+                desc: "Conceptos básicos de Machine Learning y Deep Learning.", 
+                synopsis: "Un resumen conciso de los algoritmos de aprendizaje supervisado y no supervisado, las redes neuronales básicas y las aplicaciones reales de la IA en la industria y la vida diaria.", 
+                pdfUrl: "https://arxiv.org/pdf/1707.08151.pdf",
+                youtubeUrl: "https://www.youtube.com/watch?v=7gLC-wwTZjM" // Introducción a la Inteligencia Artificial
+            },
+            { 
+                id: 11, 
+                title: "Curso de Bases de Datos SQL", 
+                desc: "Aprende a diseñar, consultar y gestionar bases de datos relacionales.", 
+                synopsis: "Dominio de los comandos DDL (`CREATE`, `ALTER`, `DROP`) y DML (`SELECT`, `INSERT`, `UPDATE`). Enfocado en la normalización de datos y la optimización de consultas complejas (JOINs).", 
+                pdfUrl: "https://www.sqltutorial.org/wp-content/uploads/2016/09/SQL-quick-reference.pdf",
+                youtubeUrl: "https://www.youtube.com/watch?v=SYRsyAoN8BI" // Curso de SQL Server 2021 desde cero
+            },
+            { 
+                id: 12, 
+                title: "Desarrollo de Apps Móviles con Flutter", 
+                desc: "Crea aplicaciones nativas para iOS y Android con una sola base de código.", 
+                synopsis: "Introducción al lenguaje Dart, la arquitectura de widgets y los principios de gestión de estado. Aprende a construir interfaces fluidas y a desplegar la app en tiendas de aplicaciones.", 
+                pdfUrl: "https://storage.googleapis.com/flutter_site_assets/docs/flutter-whitepaper.pdf",
+                youtubeUrl: "https://www.youtube.com/watch?v=UOP2NvPWPds" // CURSO DESARROLLO DE APPS MOVILES: ACTIVIDAD CON FLUTTER
+            }
+        ];
+
+        // Referencias a las secciones de la vista
+        const mainView = document.getElementById('main-view');
+        const detailView = document.getElementById('detail-view');
+        const coursesList = document.getElementById('courses-list');
+        const downloadLink = document.getElementById('download-link');
+        const youtubeLink = document.getElementById('youtube-link');
+
+        // Función para mostrar la lista principal de cursos
+        function showMainView() {
+            mainView.style.display = 'block';
+            detailView.style.display = 'none';
+        }
+
+        // Función para mostrar la página de detalle del curso
+        function showCourseDetail(courseId) {
+            const course = coursesData.find(c => c.id === courseId);
+
+            if (!course) {
+                alert('Curso no encontrado.');
+                return;
+            }
+
+            // Ocultar la vista principal y mostrar la de detalle
+            mainView.style.display = 'none';
+            detailView.style.display = 'block';
+            
+            // Llenar los campos de la página de detalle
+            document.getElementById('course-detail-title').textContent = course.title;
+            document.getElementById('course-detail-synopsis').textContent = course.synopsis;
+            
+            // ASIGNAR ENLACES DE PDF
+            downloadLink.href = course.pdfUrl;
+            downloadLink.download = `${course.title.replace(/\s/g, '_')}_GuiaCompleta.pdf`;
+
+            // ASIGNACIÓN DE ENLACE DE YOUTUBE REAL
+            youtubeLink.href = course.youtubeUrl;
+        }
+
+        // Función para renderizar la lista de cursos
+        function renderCourses() {
+            coursesList.innerHTML = coursesData.map(course => `
+                <div class="course-card" onclick="showCourseDetail(${course.id})">
+                    <h3>${course.title}</h3>
+                    <p>${course.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCourses();
+            showMainView();
+        });
+    </script>
+</body>
+</html>
